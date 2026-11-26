@@ -65,7 +65,7 @@ module spi_slave(
 
 	logic [31:0] misoRAM[15:0];
 	logic [31:0] misoRAM_read;
-	logic [15:0] seq;			// counts finished operations
+	logic [15:0] seq = '0;	// counts finished operations (power-up value)
 
 	assign misoRAM_read = misoRAM[SPI_reg[3:0]];
 
@@ -77,8 +77,6 @@ module spi_slave(
 		end
 		else if (Data_WE) misoRAM[Data_Addr[5:2]] <= Data_Write;
 	end
-
-	initial seq = 0;
 
 //---SPI Sysnchronization -------------------------------------
 

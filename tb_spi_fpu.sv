@@ -1,16 +1,15 @@
 `timescale 1ns/1ps
 // Protocol test: emulates the Raspberry Pi (SPI mode 0, 1 MHz) and a
 // dummy 3-cycle FPU (integer add/sub, just to check the plumbing).
-module fpu(input logic clk, input logic [31:0] a, b, input logic [1:0] op,
+module fpu_top(input logic clk, input logic [31:0] a, b, input logic [1:0] op,
            input logic valid_in, output logic [31:0] y, output logic [4:0] flags,
            output logic valid_out);
-	logic [31:0] r[2:0]; logic [2:0] v;
+	logic [31:0] r[2:0]; logic [2:0] v = 3'b0;
 	always_ff @(posedge clk) begin
 		r[0] <= (op == 2'b01) ? a - b : a + b;  r[1] <= r[0]; r[2] <= r[1];
 		v    <= {v[1:0], valid_in};
 	end
 	assign y = r[2]; assign valid_out = v[2]; assign flags = 5'b00001;
-	initial v = 0;
 endmodule
 
 module tb;
