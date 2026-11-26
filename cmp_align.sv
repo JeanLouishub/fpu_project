@@ -6,58 +6,41 @@ module cmp_align
     input  fp_unpacked_t b,
 
     output logic [7:0]  exp_out,
-    output logic [25:0] mant_a,
-    output logic [25:0] mant_b
+    output logic [26:0] mant_a,   // {hidden, frac[22:0], G, R, S}
+    output logic [26:0] mant_b
 );
 
-    logic [7:0] shift_amount;
-    logic [25:0] mant_a_ext;
-    logic [25:0] mant_b_ext;
-    logic sticky;
+    logic [7:0]  shift_amount;
+    logic [26:0] mant_a_ext;
+    logic [26:0] mant_b_ext;
+    logic [26:0] small_ext;       // mantissa of the operand with the smaller exponent
+    logic [26:0] small_shifted;
+    logic        sticky;
+    logic        a_bigger;
 
     always_comb begin
 
-        // Ajouter les deux bits supplementaires
-        mant_a_ext = {a.mant, 2'b00};
-        mant_b_ext = {b.mant, 2'b00};
-        sticky = 0;
+        // 3 extra bits (guard, round, sticky) are needed for correct RNE rounding
+        // when an effective subtraction needs a 1-bit left normalization shift
+        mant_a_ext = {a.mant, 3'b000};
+        mant_b_ext = {b.mant, 3'b000};
 
-        if (a.exp > b.exp) begin
-            exp_out = a.exp;
-            shift_amount = a.exp - b.exp;
-            mant_b = mant_b_ext >> shift_amount;
-            mant_a = mant_a_ext;
+        a_bigger     = (a.exp > b.exp);
+        exp_out      = a_bigger ? a.exp : b.exp;
+        shift_amount = a_bigger ? (a.exp - b.exp) : (b.exp - a.exp);
+        small_ext    = a_bigger ? mant_b_ext : mant_a_ext;
 
-            if (shift_amount > 26) begin
-                mant_b = 26'b0;
-                sticky = 1'b1;
-            end else begin
-                for (int i = 0; i < shift_amount; i++) begin
-                    sticky = sticky | mant_b_ext[i];
-                end
+        // sticky = OR of the bits shifted out. Fixed loop bound -> synthesizable.
+        sticky = 1'b0;
+        for (int i = 0; i < 27; i++)
+            if (i < shift_amount) sticky = sticky | small_ext[i];
 
-                mant_b[0] = mant_b[0] | sticky;
-            end
+        if (shift_amount > 26) small_shifted = 27'b0;
+        else                   small_shifted = small_ext >> shift_amount;
+        small_shifted[0] = small_shifted[0] | sticky;
 
-        end
-        else begin
-            exp_out = b.exp;
-            shift_amount = b.exp - a.exp;
-            mant_a = mant_a_ext >> shift_amount;
-            mant_b = mant_b_ext;
-
-            if (shift_amount > 26) begin
-                mant_a = 26'b0;
-                sticky = 1'b1;
-            end else begin
-                for (int i = 0; i < shift_amount; i++) begin
-                    sticky = sticky | mant_a_ext[i];
-                end
-
-                mant_a[0] = mant_a[0] | sticky;
-            end
-        end
-
+        mant_a = a_bigger ? mant_a_ext    : small_shifted;
+        mant_b = a_bigger ? small_shifted : mant_b_ext;
     end
 
 endmodule

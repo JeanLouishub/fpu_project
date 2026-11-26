@@ -5,7 +5,7 @@ module fpu_top
     input  logic        RST,
     input  logic [31:0] input_data_reg,
     input  logic [7:0]  input_ctrl_reg1,   // [0] load_a, [1] load_b, [2] start, [3] clear
-    input  logic [7:0]  input_config_reg2, // [1:0] op (00 add, 01 sub, ...)
+    input  logic [7:0]  input_config_reg2, // [1:0] op (00 add, 01 sub, 10 mul, 11 reserved)
     output logic [31:0] output_data_reg
 );
 

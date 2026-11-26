@@ -5,21 +5,21 @@ module alu
     input  fp_unpacked_t b,
     input  logic         op,       // 0 = addition, 1 = soustraction
     input  logic [7:0]   exp_out,
-    input  logic [25:0]  mant_a,
-    input  logic [25:0]  mant_b,
+    input  logic [26:0]  mant_a,
+    input  logic [26:0]  mant_b,
 
     output logic         result_sign,
     output logic [7:0]   result_exp,
-    output logic [26:0]  result_mant
+    output logic [27:0]  result_mant
 );
 
     logic b_sign_eff;
 
-    logic signed [27:0] signed_a;
-    logic signed [27:0] signed_b;
-    logic signed [27:0] mant_sum;
+    logic signed [28:0] signed_a;
+    logic signed [28:0] signed_b;
+    logic signed [28:0] mant_sum;
 
-    logic        [27:0] magnitude;
+    logic        [28:0] magnitude;
 
     always_comb begin
 
@@ -49,10 +49,13 @@ module alu
             magnitude   = mant_sum;
         end
 
-        result_mant = magnitude[26:0];
+        result_mant = magnitude[27:0];
         result_exp  = exp_out;
 
     end
 
 endmodule
+
+
+
 
