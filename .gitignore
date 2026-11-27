@@ -7,5 +7,11 @@
 # Keep SystemVerilog files
 !*.sv
 
+# Keep the Raspberry Pi scripts and the Quartus project settings (not its outputs)
+!*.py
+!quartus/*.qpf
+!quartus/*.qsf
+!quartus/*.sdc
+
 # Keep this file itself
 !.gitignore

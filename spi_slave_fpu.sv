@@ -16,6 +16,8 @@
 //   2 : op code                     2..15 : free / written by ARM (Data_WE)
 //   3..15 : free (ARM can read them through Data_Read)
 //
+// irq output: goes to 0 on any SPI write, to 1 when the FPU result is stored
+//
 
 module spi_slave(
 	input  logic 			SPI_CLK,
@@ -35,7 +37,8 @@ module spi_slave(
 	output logic			fpu_start,		// 1-cycle pulse after B is written
 	input  logic[31:0]	fpu_result,
 	input  logic[4:0]		fpu_flags,		// e.g. {NV, DZ, OF, UF, NX}
-	input  logic			fpu_done			// 1-cycle pulse when result valid
+	input  logic			fpu_done,		// 1-cycle pulse when result valid
+	output logic			irq				// 1 = result ready, 0 after any write from the Pi
 );
 
 	logic [39:0] SPI_reg;
@@ -77,6 +80,11 @@ module spi_slave(
 		end
 		else if (Data_WE) misoRAM[Data_Addr[5:2]] <= Data_Write;
 	end
+
+	// IRQ line: cleared by any SPI write, set when the FPU result is stored
+	always_ff @(posedge Clk)
+		if (mosiRAM_we)    irq <= 1'b0;
+		else if (fpu_done) irq <= 1'b1;
 
 //---SPI Sysnchronization -------------------------------------
 
