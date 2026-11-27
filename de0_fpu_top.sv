@@ -1,7 +1,7 @@
 //-------------------------------------------------------------
 // DE0-Nano top level for the FPU accelerator
 //   Raspberry Pi --SPI--> spi_slave --> processing_unit
-//   IRQ line on GPIO_0_PI[21] (BCM17 on the Pi): 1 = result ready
+//   IRQ line on GPIO_0_PI[21] (BCM17 on the Pi) = STATUS.valid: rising edge = result ready
 // Pin names match the lab 5 .qsf, so its pin assignments can be reused.
 //-------------------------------------------------------------
 module de0_fpu_top(
@@ -26,7 +26,7 @@ module de0_fpu_top(
 	assign GPIO_0_PI[13] = spi_cs ? 1'bz : spi_miso;   // MISO = BCM9, driven only while selected
 	assign GPIO_0_PI[21] = irq;            // IRQ   = BCM17
 
-	// SPI slave: A, B (write = start), op in mosiRAM; result and status in misoRAM
+	// SPI slave: A, B, CTRL (op + start) from the Pi; result, STATUS and ID back to the Pi
 	spi_slave u_spi(
 		.SPI_CLK    (spi_clk),
 		.SPI_CS     (spi_cs),

@@ -38,22 +38,31 @@ module tb_de0_fpu;
 		return x[30:23] == 8'hFF && x[22:0] != 0;
 	endfunction
 
+	localparam logic [31:0] START = 32'h100;	// CTRL[8]
+
+	task automatic check(input bit cond, input string msg);
+		if (!cond) begin errors++; $display("FAIL %s", msg); end
+	endtask
+
 	task automatic run(input shortreal a, input shortreal b, input [1:0] code);
-		logic [31:0] d, ab, bb, exp_v, status;
+		logic [31:0] d, ab, bb, exp_v, status, ctrl;
 		shortreal e;
 		ab = $shortrealtobits(a); bb = $shortrealtobits(b);
 		e  = (code == 2'b00) ? a + b : (code == 2'b01) ? a - b : a * b;
 		exp_v = $shortrealtobits(e);
+		ctrl  = {29'b0, 1'b0, code};
 		checks++;
 
-		xfer(8'h82, {30'b0, code}, d);       // op: also clears the IRQ line
-		if (irq !== 1'b0) begin errors++; $display("FAIL IRQ not cleared by the write"); end
+		xfer(8'h82, ctrl, d);                // CTRL: op, start = 0 -> valid = 0
+		check(irq === 1'b0, "IRQ still at 1 after start = 0");
 		xfer(8'h80, ab, d);                  // A
-		if (irq !== 1'b0) begin errors++; $display("FAIL IRQ set before B was written"); end
-		xfer(8'h81, bb, d);                  // B -> start
-		if (irq !== 1'b1) begin errors++; $display("FAIL IRQ not set after the computation"); end
+		xfer(8'h81, bb, d);                  // B: no computation yet
+		check(irq === 1'b0, "IRQ set before the rising edge of start");
+		xfer(8'h82, ctrl | START, d);        // CTRL: start = 1 -> rising edge -> computation
+		check(irq === 1'b1, "IRQ not set after the computation");
 		xfer(8'h00, 0, d);                   // result
 		xfer(8'h01, 0, status);              // status
+		check(status[9:8] == 2'b10 && status[10] == 1'b0, $sformatf("STATUS %h: expected valid=1 busy=0 error=0", status));
 		if (d === exp_v || (is_nan(d) && is_nan(exp_v)))
 			$display("ok   %h %s %h = %h  (%g)  seq=%0d", ab, code == 0 ? "+" : code == 1 ? "-" : "*", bb, d,
 			         $bitstoshortreal(d), status[31:16]);
@@ -65,8 +74,22 @@ module tb_de0_fpu;
 	endtask
 
 	initial begin
+		logic [31:0] d, s1, s2;
 		rst = 1; #200; rst = 0; #1000;
+
+		xfer(8'h02, 0, d);                   // ID register
+		check(d === 32'hF0A1_0001, $sformatf("ID = %h", d));
+
 		run(1.5,       2.25,     2'b00);
+
+		// start stays at 1: writing it again is not a rising edge, nothing restarts
+		xfer(8'h01, 0, s1);
+		xfer(8'h82, START | 32'h2, d);
+		xfer(8'h01, 0, s2);
+		check(s2[31:16] == s1[31:16] && irq === 1'b1, "start written twice at 1 restarted the FPU");
+		$display("ok   start toujours a 1 : pas de nouveau calcul (seq reste a %0d)", s2[31:16]);
+
+
 		run(3.0,       1.0,      2'b01);
 		run(1.5,       -4.0,     2'b10);
 		run(0.1,       0.2,      2'b00);
