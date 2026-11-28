@@ -77,9 +77,6 @@ module tb_de0_fpu;
 		logic [31:0] d, s1, s2;
 		rst = 1; #200; rst = 0; #1000;
 
-		xfer(8'h02, 0, d);                   // ID register
-		check(d === 32'hF0A1_0001, $sformatf("ID = %h", d));
-
 		run(1.5,       2.25,     2'b00);
 
 		// start stays at 1: writing it again is not a rising edge, nothing restarts

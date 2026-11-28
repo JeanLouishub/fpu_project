@@ -2,55 +2,38 @@
 //
 // SPI Module  -- course version + direct FPU port
 //
-// Frame (SPI mode 0, MSB first, 40 bits = 5 bytes, CS low for all 5):
-//   MOSI : [ CMD ][ D31..D24 ][ D23..D16 ][ D15..D8 ][ D7..D0 ]
-//   MISO : [ 0x00][ misoRAM[CMD[3:0]], MSB first           ]
-//   CMD[7]   = 1 -> mosiRAM[CMD[3:0]] <= D  (write)
-//   CMD[7]   = 0 -> read only
-//   CMD[3:0] = register address (same address for read and write)
-//
 // Register map
-//   mosiRAM (Pi -> FPGA)            misoRAM (FPGA -> Pi)
-//   0 : operand A (IEEE-754)        0 : result   (IEEE-754)
-//   1 : operand B (IEEE-754)        1 : STATUS = {seq[15:0], 5'b0, error, valid, busy, 3'b0, flags[4:0]}
-//   2 : CTRL = {23'b0, start,       2 : ID = FPU_ID (checks that the right design is loaded)
-//              5'b0, op[2:0]}       3..15 : free / written by ARM (Data_WE)
-//   3..15 : free (ARM can read them through Data_Read)
-//
-// Handshake (4 phases):
-//   rising edge of start -> the FPU starts (ignored and error = 1 if busy)
-//   busy = 1 during the computation, then valid = 1 (rising edge on irq)
-//   start = 0            -> valid = 0 : the Pi must lower start before the next operation
+//   write (Pi -> FPU)              read (FPU -> Pi)
+//   0 : operand A (IEEE-754)       0 : result (IEEE-754)
+//   1 : operand B (IEEE-754)       1 : STATUS = {22'b0, valid, busy, 3'b0, flags[4:0]}
+//   2 : CTRL = {start[8], op[2:0]}
 //
 
 module spi_slave(
-	input  logic 			SPI_CLK,
-	input  logic			SPI_CS,
+	input  logic 			SPI_CLK, // clock of the SPI bus
+	input  logic			SPI_CS,  // chip select, low during a frame
 	input  logic 			SPI_MOSI,
 	output logic 			SPI_MISO,
-	input  logic 			Data_WE,
-	input  logic[31:0] 	Data_Addr,
-	input  logic[31:0] 	Data_Write,
-	output logic[31:0] 	Data_Read,
-	input  logic			Clk,
+	input  logic 			Data_WE,// not used
+	input  logic[31:0] 	Data_Addr,  // not used
+	input  logic[31:0] 	Data_Write, // not used 
+	output logic[31:0] 	Data_Read,  // not used
+	input  logic			Clk, // CLOCK
 
-	// ---- FPU side (added) ----
-	output logic[31:0]	fpu_a,
-	output logic[31:0]	fpu_b,
-	output logic[31:0]	fpu_op,
+	output logic[31:0]	    fpu_a,          // operand A
+	output logic[31:0]	    fpu_b,          // operand B
+	output logic[31:0]	    fpu_op,         // operation : 00 add, 01 sub, 10 mul
 	output logic			fpu_start,		// 1-cycle pulse on the rising edge of CTRL.start
-	input  logic[31:0]	fpu_result,
-	input  logic[4:0]		fpu_flags,		// e.g. {NV, DZ, OF, UF, NX}
+	input  logic[31:0]	    fpu_result,     // the result
+	input  logic[4:0]		fpu_flags,		// not implemented yet
 	input  logic			fpu_done,		// 1-cycle pulse when result valid
-	output logic			irq				// = valid : rising edge when the result is ready
+	output logic			fpu_valid	    // to the Pi (IRQ): rises when the result is ready
 );
-
-	localparam logic [31:0] FPU_ID = 32'hF0A1_0001;	// project F0A1, version 1
 
 	logic [39:0] SPI_reg;
 
 
-//---Input Registers -(from PI to ARM) ------------------------
+//---Input Registers -(from Pi to FPU) ------------------------
 
 	logic [31:0] mosiRAM[15:0];
 	logic 		 mosiRAM_we;
@@ -69,42 +52,30 @@ module spi_slave(
 //--- Control and status ----------------------------------------
 
 	logic 		start_lvl, start_d = 1'b0, start_edge;
-	logic 		busy = 1'b0, valid = 1'b0, error = 1'b0;
-	logic [4:0] flags_q = '0;
-	logic [15:0] seq = '0;	// counts finished operations (power-up value)
+	logic 		fpu_busy = 1'b0;
 
 	assign start_lvl  = mosiRAM[2][8];
 	assign start_edge = start_lvl & ~start_d;
 
 	always_ff @(posedge Clk) begin
 		start_d   <= start_lvl;
-		fpu_start <= start_edge & ~busy;
+		fpu_start <= start_edge & ~fpu_busy;
 
-		if (start_edge & ~busy) busy <= 1'b1;		// accepted start
-		else if (fpu_done)      busy <= 1'b0;
+		if (start_edge & ~fpu_busy) fpu_busy <= 1'b1;	// accepted start
+		else if (fpu_done)          fpu_busy <= 1'b0;
 
-		if (start_edge)         error <= busy;		// start while busy: ignored, error = 1
-
-		if (~start_lvl)         valid <= 1'b0;		// the Pi lowered start: acknowledge
-		else if (fpu_done)      valid <= 1'b1;		// result ready: rising edge on irq
-
-		if (fpu_done) begin
-			flags_q <= fpu_flags;
-			seq     <= seq + 16'd1;
-		end
+		if (~start_lvl)         fpu_valid <= 1'b0;		// the Pi lowered start: acknowledge
+		else if (fpu_done)      fpu_valid <= 1'b1;		// result ready: rising edge on fpu_valid
 	end
 
-	assign irq = valid;
-
-//--- Output Registers - (from ARM to PI)----------------------
+//--- Output Registers - (from FPU to Pi)----------------------
 
 	logic [31:0] misoRAM[15:0];
 	logic [31:0] misoRAM_read;
 
 	always_comb
 		case (SPI_reg[3:0])
-			4'd1:    misoRAM_read = {seq, 5'b0, error, valid, busy, 3'b0, flags_q};
-			4'd2:    misoRAM_read = FPU_ID;
+			4'd1:    misoRAM_read = {22'b0, fpu_valid, fpu_busy, 3'b0, fpu_flags};	// STATUS
 			default: misoRAM_read = misoRAM[SPI_reg[3:0]];
 		endcase
 
