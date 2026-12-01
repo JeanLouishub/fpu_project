@@ -16,9 +16,10 @@ module spi_slave(
 	output logic 			SPI_MISO,
 	input  logic 			Data_WE,// not used
 	input  logic[31:0] 	Data_Addr,  // not used
-	input  logic[31:0] 	Data_Write, // not used 
+	input  logic[31:0] 	Data_Write, // not used
 	output logic[31:0] 	Data_Read,  // not used
 	input  logic			Clk, // CLOCK
+	input  logic			rst, // synchronous reset (active high, already synchronized to Clk)
 
 	output logic[31:0]	    fpu_a,          // operand A
 	output logic[31:0]	    fpu_b,          // operand B
@@ -58,14 +59,24 @@ module spi_slave(
 	assign start_edge = start_lvl & ~start_d;
 
 	always_ff @(posedge Clk) begin
-		start_d   <= start_lvl;
-		fpu_start <= start_edge & ~fpu_busy;
+		// start_d keeps following start_lvl during reset: if CTRL.start is
+		// still 1 when rst is released, no fake rising edge is seen.
+		start_d <= start_lvl;
 
-		if (start_edge & ~fpu_busy) fpu_busy <= 1'b1;	// accepted start
-		else if (fpu_done)          fpu_busy <= 1'b0;
+		if (rst) begin
+			fpu_start <= 1'b0;		// starts are ignored while in reset
+			fpu_busy  <= 1'b0;		// an operation lost in reset can no longer lock the FPU
+			fpu_valid <= 1'b0;
+		end
+		else begin
+			fpu_start <= start_edge & ~fpu_busy;
 
-		if (~start_lvl)         fpu_valid <= 1'b0;		// the Pi lowered start: acknowledge
-		else if (fpu_done)      fpu_valid <= 1'b1;		// result ready: rising edge on fpu_valid
+			if (start_edge & ~fpu_busy) fpu_busy <= 1'b1;	// accepted start
+			else if (fpu_done)          fpu_busy <= 1'b0;
+
+			if (~start_lvl)         fpu_valid <= 1'b0;		// the Pi lowered start: acknowledge
+			else if (fpu_done)      fpu_valid <= 1'b1;		// result ready: rising edge on fpu_valid
+		end
 	end
 
 //--- Output Registers - (from FPU to Pi)----------------------
