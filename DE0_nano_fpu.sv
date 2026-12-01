@@ -12,7 +12,6 @@ module de0_fpu_top(
 	logic        spi_clk, spi_cs, spi_mosi, spi_miso;
 	logic [31:0] fpu_a, fpu_b, fpu_op, fpu_result;
 	logic        fpu_start, fpu_done, fpu_valid;
-	logic [2:0]  start_sr = '0;
 	logic [4:0]  fpu_flags;
 
 	// Pins (same as the lab5)
@@ -55,17 +54,12 @@ module de0_fpu_top(
 	);
 
 
-	// processing point unit (single cycle implementation) takes at least 3 clock cycles to be stable
-	// flushed on reset so that no start pulse reaches the FPU after busy was cleared
-	always_ff @(posedge CLOCK_50)
-		if (rst) start_sr <= '0;
-		else     start_sr <= {start_sr[1:0], fpu_start};
-
-	// Floating point unit: add, sub, mul
+	// Pipelined floating point unit: add, sub, mul (3-cycle latency)
+	// every path is now register-to-register in one cycle, so no start delay is needed
 	processing_unit u_pu(
 		.CLK    (CLOCK_50),
 		.RST    (rst),
-		.start  (start_sr[2]),
+		.start  (fpu_start),
 		.op     (fpu_op[1:0]),
 		.a      (fpu_a),
 		.b      (fpu_b),
