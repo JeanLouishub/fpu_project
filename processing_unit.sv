@@ -3,7 +3,7 @@ import fpu_pkg::*;
 (
   input  logic        CLK,
   input  logic        RST,
-  input  logic        start,      // 1-cycle pulse from fpu_top
+  input  logic        start,      // 1-cycle pulse from fpumem
   input  logic [1:0]  op,         // 00 add, 01 sub, 10 mul, 11 reserved
   input  logic [31:0] a,
   input  logic [31:0] b,
@@ -66,7 +66,7 @@ cmp_align u_cmp_align (
 );
 
 //3. ALU (add/sub)
-alu u_alu (
+fp_alu u_alu (
     .a (ua),
     .b (ub),
     .op (op[0]),

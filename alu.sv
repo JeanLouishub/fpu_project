@@ -1,4 +1,4 @@
-module alu
+module fp_alu
     import fpu_pkg::*;
 (
     input  fp_unpacked_t a,
