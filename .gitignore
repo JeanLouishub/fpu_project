@@ -7,6 +7,11 @@
 # Keep SystemVerilog files
 !*.sv
 
+# Keep the ARM program (assembly source and the .hex loaded by imem)
+!*.s
+!*.hex
+
+
 
 # Keep this file itself
 !.gitignore
