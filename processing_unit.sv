@@ -12,7 +12,7 @@ import fpu_pkg::*;
 (
   input  logic        CLK,
   input  logic        RST,
-  input  logic        start,      // 1-cycle pulse: a, b, op are sampled in this cycle
+  input  logic        start,      // 1-cycle pulse from fpumem
   input  logic [1:0]  op,         // 00 add, 01 sub, 10 mul, 11 reserved
   input  logic [31:0] a,
   input  logic [31:0] b,

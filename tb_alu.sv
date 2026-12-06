@@ -18,7 +18,7 @@ module tb_alu;
     logic [26:0] result_mant;
 
     // Instanciation du module à tester
-    alu dut (
+    fp_alu dut (
         .a(a),
         .b(b),
         .op(op),
