@@ -1,38 +1,38 @@
-// Pipelined floating-point unit: add, sub, mul
+// Pipelined floating-point unit: add, sub, mul, div
 //
 //   Stage 1 : unpack -> cmp_align                                   -> R1
 //   Stage 2 : alu (add/sub) | mul_core (mul) -> operation mux       -> R2
+//             div_core (div) runs beside stage 2 for 27 cycles, then its result
+//             enters the operation mux and follows the normal path
 //   Stage 3 : normalize -> rounder -> special cases -> packer       -> result
 //
-// Latency: 3 cycles (done = start delayed by 3). A new operation can enter every cycle.
+// Latency: add/sub/mul 3 cycles (a new operation can enter every cycle),
+//          div 30 cycles (2 + 1 load + 26 iterations + 1).
 // Each operation carries a valid bit (v1, v2, done) that moves forward with its data.
 // Only the valid bits are reset: junk in the data registers is ignored when valid = 0.
+//
+// fpumem launches one operation and waits for done before the next one, so a division
+// never meets another operation in stage 2 when it re-enters the pipeline.
 module processing_unit
 import fpu_pkg::*;
 (
   input  logic        CLK,
   input  logic        RST,
   input  logic        start,      // 1-cycle pulse from fpumem
-  input  logic [1:0]  op,         // 00 add, 01 sub, 10 mul, 11 reserved
+  input  logic [1:0]  op,         // 00 add, 01 sub, 10 mul, 11 div
   input  logic [31:0] a,
   input  logic [31:0] b,
   output logic [31:0] result,
-  output logic        done,       // 1-cycle pulse, 3 cycles after start
+  output logic        done,       // 1-cycle pulse: 3 cycles after start (30 for div)
   output logic [4:0]  flags       // optional: invalid, div0, overflow, underflow, inexact
 );
 
 localparam logic [1:0] OP_MUL = 2'b10;
+localparam logic [1:0] OP_DIV = 2'b11;
 
 assign flags = '0; //not implemented yet
 
-//==============================================================
-// Valid bits: a 3-bit shift register that follows the data
-//==============================================================
-logic v1, v2;   // R1 / R2 hold a real operation
-
-always_ff @(posedge CLK, posedge RST)
-    if (RST) {v1, v2, done} <= '0;
-    else     {v1, v2, done} <= {start, v1, v2};
+logic v1, v2;   // valid bits: R1 / R2 hold a real operation (driven at the end of stage 2)
 
 
 //==============================================================
@@ -57,7 +57,7 @@ cmp_align u_cmp_align (
 );
 
 //---- R1 ------------------------------------------------------
-fp_unpacked_t r1_ua, r1_ub;   // needed by alu, mul_core, and carried to the special cases
+fp_unpacked_t r1_ua, r1_ub;   // needed by alu, mul_core, div_core, and carried to the special cases
 logic [1:0]   r1_op;
 logic [7:0]   r1_exp_out;
 logic [26:0]  r1_mant_a, r1_mant_b;
@@ -74,6 +74,7 @@ end
 
 //==============================================================
 // Stage 2: ALU (add/sub) or multiplier, then operation mux
+//          divider beside it (multi-cycle)
 //==============================================================
 logic        result_sign;     //alu -> mux
 logic [7:0]  result_exp;
@@ -83,12 +84,18 @@ logic               mul_sign; //mul_core -> mux
 logic signed [10:0] mul_exp;
 logic        [47:0] mul_prod;
 
+logic               div_start, div_done; //div_core control
+logic               div_sign; //div_core -> mux
+logic signed [10:0] div_exp;
+logic        [47:0] div_mant;
+fp_unpacked_t       d_ua, d_ub;   // division operands, kept for the special cases
+
 logic               norm_sign; //mux -> R2
 logic signed [10:0] norm_exp;
 logic        [47:0] norm_mant;
 
 // 3. ALU (add/sub)
-alu u_alu (
+fp_alu u_alu (   // module name in alu.sv (the ARM core already has its own "alu")
     .a           (r1_ua),
     .b           (r1_ub),
     .op          (r1_op[0]),
@@ -110,10 +117,37 @@ mul_core u_mul (
     .prod (mul_prod)
 );
 
+// 3 ter. Division: starts when a div is in R1, done pulses 27 cycles later
+assign div_start = v1 && (r1_op == OP_DIV);
+
+div_core u_div (
+    .CLK   (CLK),
+    .RST   (RST),
+    .start (div_start),
+    .a     (r1_ua),
+    .b     (r1_ub),
+    .busy  (),
+    .done  (div_done),
+    .sign  (div_sign),
+    .exp   (div_exp),
+    .mant  (div_mant)
+);
+
+// R1 moves on during the division: keep the operands for div_special
+always_ff @(posedge CLK)
+    if (div_start) begin
+        d_ua <= r1_ua;
+        d_ub <= r1_ub;
+    end
+
 // select the operation before the shared normalizer
-// both paths use the same format: [47] carry, [46] hidden bit, exp = exponent of bit 46
+// all paths use the same format: [47] carry, [46] hidden bit, exp = exponent of bit 46
 always_comb begin
-    if (r1_op == OP_MUL) begin
+    if (div_done) begin
+        norm_sign = div_sign;
+        norm_exp  = div_exp;
+        norm_mant = div_mant;
+    end else if (r1_op == OP_MUL) begin
         norm_sign = mul_sign;
         norm_exp  = mul_exp;
         norm_mant = mul_prod;
@@ -135,10 +169,19 @@ always_ff @(posedge CLK) begin
     r2_sign <= norm_sign;
     r2_exp  <= norm_exp;
     r2_mant <= norm_mant;
-    r2_ua   <= r1_ua;
-    r2_ub   <= r1_ub;
-    r2_op   <= r1_op;
+    r2_ua   <= div_done ? d_ua   : r1_ua;
+    r2_ub   <= div_done ? d_ub   : r1_ub;
+    r2_op   <= div_done ? OP_DIV : r1_op;
 end
+
+
+//==============================================================
+// Valid bits: follow the data
+//   a div leaves the pipeline at R1 (v2 not set) and comes back when div_done = 1
+//==============================================================
+always_ff @(posedge CLK, posedge RST)
+    if (RST) {v1, v2, done} <= '0;
+    else     {v1, v2, done} <= {start, (v1 && (r1_op != OP_DIV)) || div_done, v2};
 
 
 //==============================================================
@@ -149,7 +192,7 @@ logic rnd, stk;         //normalizer -> rounder
 
 fp_unpacked_t u_rounded; //rounder -> muxes
 
-fp_unpacked_t u_final_add, u_final_mul, u_final; //muxes -> packer
+fp_unpacked_t u_final_add, u_final_mul, u_final_div, u_final; //muxes -> packer
 
 logic [31:0] packed_result; //packer -> output
 
@@ -187,7 +230,20 @@ mul_special u_mul_special (
     .final_result (u_final_mul)
 );
 
-assign u_final = (r2_op == OP_MUL) ? u_final_mul : u_final_add;
+div_special u_div_special (
+    .a            (r2_ua),
+    .b            (r2_ub),
+    .result       (u_rounded),
+    .final_result (u_final_div),
+    .div_by_zero  ()            // for flags[3] later
+);
+
+always_comb
+    case (r2_op)
+        OP_MUL:  u_final = u_final_mul;
+        OP_DIV:  u_final = u_final_div;
+        default: u_final = u_final_add;
+    endcase
 
 // 6. packer (shared)
 packer u_pack (
