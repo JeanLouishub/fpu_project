@@ -24,6 +24,7 @@ import fpu_pkg::*;
   input  logic [31:0] b,
   output logic [31:0] result,
   output logic        done,       // 1-cycle pulse: 3 cycles after start (30 for div)
+  output logic         ready,
   output logic [4:0]  flags       // optional: invalid, div0, overflow, underflow, inexact
 );
 
@@ -118,7 +119,9 @@ mul_core u_mul (
 );
 
 // 3 ter. Division: starts when a div is in R1, done pulses 27 cycles later
+logic div_busy;
 assign div_start = v1 && (r1_op == OP_DIV);
+assign ready = !(div_start || div_busy || div_done); //the processing unit is ready to receive new operations only if there is no division going on
 
 div_core u_div (
     .CLK   (CLK),
@@ -126,7 +129,7 @@ div_core u_div (
     .start (div_start),
     .a     (r1_ua),
     .b     (r1_ub),
-    .busy  (),
+    .busy  (div_busy),
     .done  (div_done),
     .sign  (div_sign),
     .exp   (div_exp),
