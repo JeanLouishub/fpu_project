@@ -161,70 +161,129 @@ endmodule
 //  Memory
 //=======================================================	
 
-module fpumem(input  logic        clk, rst, we, cs,
+// FPU memory-mapped interface, v2: input and output FIFOs
+//
+//   0x700  W/R  A
+//   0x704  W/R  B         a write PUSHES {op, A, B} into the input FIFO
+//   0x708  W/R  CONFIG    [2:1] op (00 add, 01 sub, 10 mul, 11 div), sticky
+//   0x70C  R    RESULT    oldest result (head of the output FIFO), reading has no side effect
+//          W    ACK       any write POPS the output FIFO (read first, then acknowledge)
+//   0x710  R    STATUS    [0] result available, [1] busy, [2] in FIFO full, [3] out FIFO full
+//   0x714  R    OUT_COUNT number of results waiting in the output FIFO
+//
+// The ARM never waits for an operation: it pushes as fast as it can, the issue
+// logic feeds processing_unit as soon as it is ready, results queue up in order.
+// The ARM core is not modified: it only offers MemWriteM, so every side effect
+// (push, pop) is triggered by a store; loads never change any state.
+module fpumem(input  logic        clk, rst,
+              input  logic        we,   // MemWriteM
+              input  logic        cs,
               input  logic [31:0] a, wd,
               output logic [31:0] rd);
 
+  localparam int DEPTH = 8;
 
-  logic [31:0] fpu_a, fpu_b, fpu_result;
-  logic [15:0] fpu_config_input, fpu_config_output;
-  logic        fpu_start, fpu_done, fpu_busy, fpu_ready;
-  logic [4:0]  fpu_flags;
-  logic        start_write;
-  logic [1:0]  start_delay;
+  //--------------------------------------------------------------
+  // Bus decode
+  //--------------------------------------------------------------
+  logic wr_a, wr_b, wr_cfg, wr_ack;
+  assign wr_a   = cs & we & (a[4:2] == 3'd0);
+  assign wr_b   = cs & we & (a[4:2] == 3'd1);   // also the push
+  assign wr_cfg = cs & we & (a[4:2] == 3'd2);
+  assign wr_ack = cs & we & (a[4:2] == 3'd3);   // the pop
 
-  // writing CONFIG with bit 0 = 1 launches a computation
-  assign start_write = cs & we & (a[4:2] == 3'd2) & wd[0];
+  logic [31:0] reg_a, reg_b;
+  logic [1:0]  reg_op;
 
   always_ff @(posedge clk, posedge rst)
     if (rst) begin
-      fpu_a <= 0; fpu_b <= 0; fpu_config_input <= 0;
-      start_delay <= 0; fpu_start <= 0; fpu_busy <= 0; fpu_ready <= 0;
+      reg_a <= '0; reg_b <= '0; reg_op <= '0;
     end else begin
-      if (cs & we)
-        case (a[4:2])
-          3'd0: fpu_a            <= wd;
-          3'd1: fpu_b            <= wd;
-          3'd2: fpu_config_input <= wd[15:0];
-        endcase
-
-      // 1-cycle pulse, delayed by 2 cycles: the combinational datapath (~35 ns) gets
-      // 3 clock cycles from the last register write to the capture of the result.
-      // Declared as a multicycle path in MyDE0_Nano.sdc.
-      start_delay <= {start_delay[0], start_write};
-      fpu_start   <= start_delay[1];
-
-      if (start_write) begin               // new computation: old result no longer valid
-        fpu_busy  <= 1'b1;
-        fpu_ready <= 1'b0;
-      end else if (fpu_done) begin         // done is a 1-cycle pulse: keep it sticky
-        fpu_busy  <= 1'b0;
-        fpu_ready <= 1'b1;
-      end
+      if (wr_a)   reg_a  <= wd;
+      if (wr_b)   reg_b  <= wd;
+      if (wr_cfg) reg_op <= wd[2:1];
     end
 
-  assign fpu_config_output = {14'b0, fpu_busy, fpu_ready};
+  //--------------------------------------------------------------
+  // Input FIFO: one entry = {op, A, B} = 66 bits
+  // B comes straight from the bus (reg_b is only written at the same edge)
+  //--------------------------------------------------------------
+  logic [65:0]              in_dout;
+  logic                     in_empty, in_full, issue;
+  logic [$clog2(DEPTH):0]   in_count;
 
-  // result is registered inside processing_unit (captured on start)
-  processing_unit u_pu(
+  fifo #(.W(66), .DEPTH(DEPTH)) u_in (
+    .clk   (clk),
+    .rst   (rst),
+    .push  (wr_b),
+    .din   ({reg_op, reg_a, wd}),
+    .pop   (issue),
+    .dout  (in_dout),
+    .empty (in_empty),
+    .full  (in_full),
+    .count (in_count)
+  );
+
+  //--------------------------------------------------------------
+  // Issue logic
+  //   - processing_unit must be ready (no division in progress)
+  //   - there must be room in the output FIFO for every operation in flight
+  //--------------------------------------------------------------
+  logic                     pu_ready, pu_done;
+  logic [31:0]              pu_result;
+  logic [2:0]               inflight;          // operations inside processing_unit
+  logic [$clog2(DEPTH):0]   out_count;
+  logic                     out_empty, out_full;
+  logic [31:0]              out_dout;
+
+  assign issue = !in_empty && pu_ready && (out_count + inflight < DEPTH);
+
+  always_ff @(posedge clk, posedge rst)
+    if (rst) inflight <= '0;
+    else     inflight <= inflight + issue - pu_done;
+
+  processing_unit u_pu (
     .CLK    (clk),
     .RST    (rst),
-    .start  (fpu_start),
-    .op     (fpu_config_input[2:1]),
-    .a      (fpu_a),
-    .b      (fpu_b),
-    .result (fpu_result),
-    .done   (fpu_done),
-    .flags  (fpu_flags)
+    .start  (issue),
+    .op     (in_dout[65:64]),
+    .a      (in_dout[63:32]),
+    .b      (in_dout[31:0]),
+    .ready  (pu_ready),
+    .result (pu_result),
+    .done   (pu_done),
+    .flags  ()
   );
+
+  //--------------------------------------------------------------
+  // Output FIFO: results, in order
+  //--------------------------------------------------------------
+  fifo #(.W(32), .DEPTH(DEPTH)) u_out (
+    .clk   (clk),
+    .rst   (rst),
+    .push  (pu_done),
+    .din   (pu_result),
+    .pop   (wr_ack),
+    .dout  (out_dout),
+    .empty (out_empty),
+    .full  (out_full),
+    .count (out_count)
+  );
+
+  //--------------------------------------------------------------
+  // Read mux
+  //--------------------------------------------------------------
+  logic busy;
+  assign busy = !in_empty || (inflight != 0);
 
   always_comb
     case (a[4:2])
-      3'd0:    rd = fpu_a;
-      3'd1:    rd = fpu_b;
-      3'd2:    rd = {16'b0, fpu_config_input};
-      3'd3:    rd = fpu_result;
-      3'd4:    rd = {16'b0, fpu_config_output};
+      3'd0:    rd = reg_a;
+      3'd1:    rd = reg_b;
+      3'd2:    rd = {29'b0, reg_op, 1'b0};
+      3'd3:    rd = out_dout;                       // only meaningful if out_count != 0
+      3'd4:    rd = {28'b0, out_full, in_full, busy, !out_empty};
+      3'd5:    rd = 32'(out_count);
       default: rd = 32'b0;
     endcase
 
