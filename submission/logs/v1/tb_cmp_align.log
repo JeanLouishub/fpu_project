@@ -1,0 +1,27 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -quiet tb_cmp_align -do "run -all; quit -f" 
+# Start time: 18:08:18 on Dec 20,2026
+# run -all
+# === Directed tests ===
+# ok   equal exponents              -> exp= 10 mant_a=6000000 mant_b=5000000
+# ok   a bigger by 2                -> exp= 12 mant_a=4000000 mant_b=1400000
+# ok   b bigger by 2                -> exp= 12 mant_a=1400000 mant_b=4000000
+# ok   shift 25: R and S            -> exp= 30 mant_a=4000000 mant_b=0000003
+# ok   shift 1: last bit into G     -> exp= 20 mant_a=4000000 mant_b=2000004
+# ok   shift 3: last bit into S     -> exp= 20 mant_a=4000000 mant_b=0800001
+# ok   shift 4: 2 bits to sticky    -> exp= 20 mant_a=4000000 mant_b=0400001
+# ok   shift 26: hidden bit in S    -> exp= 40 mant_a=4000000 mant_b=0000001
+# ok   shift 27: all to sticky      -> exp= 40 mant_a=4000000 mant_b=0000001
+# ok   shift 253                    -> exp=254 mant_a=4000000 mant_b=0000001
+# ok   shift of a zero: no sticky   -> exp= 40 mant_a=4000000 mant_b=0000000
+# === Random tests against reference model ===
+# ==============================
+# PASS: 50011 tests
+# ==============================
+# ** Note: $finish    : /home/john/fpu_project/submission/tb_v1/tb_cmp_align.sv(107)
+#    Time: 50011 ps  Iteration: 0  Instance: /tb_cmp_align
+# End time: 18:08:19 on Dec 20,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

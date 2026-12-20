@@ -1,0 +1,34 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -quiet tb_rounder -do "run -all; quit -f" 
+# Start time: 18:08:25 on Dec 20,2026
+# run -all
+# === Directed tests ===
+# ok   exact                      -> exp=130 mant=800000 inf=0
+# ok   below half -> keep         -> exp=130 mant=800000 inf=0
+# ok   above half -> up           -> exp=130 mant=800001 inf=0
+# ok   tie, L=0 -> keep           -> exp=130 mant=800000 inf=0
+# ok   tie, L=1 -> up (even)      -> exp=130 mant=800002 inf=0
+# ok   L=1 below half -> keep     -> exp=130 mant=800001 inf=0
+# ok   carry: exp+1               -> exp=131 mant=800000 inf=0
+# ok   carry from a tie (L=1)     -> exp=131 mant=800000 inf=0
+# ok   all ones, no round up      -> exp=130 mant=ffffff inf=0
+# ok   overflow -> inf            -> exp=255 mant=800000 inf=1
+# ok   -overflow -> -inf          -> exp=255 mant=800000 inf=1
+# ok   exp 254, no carry: no inf  -> exp=254 mant=ffffff inf=0
+# ok   largest denormal -> normal -> exp=  1 mant=800000 inf=0
+# ok   0 -> smallest denormal     -> exp=  1 mant=000001 inf=0
+# ok   sign passes through        -> exp=130 mant=800002 inf=0
+# ok   NaN flag passes through    -> exp=255 mant=c00000 inf=0
+# ok   inf flag passes through    -> exp=255 mant=800000 inf=1
+# ok   zero flag passes through   -> exp=  1 mant=000000 inf=0
+# === Random tests against reference model ===
+# ==============================
+# PASS: 50018 tests
+# ==============================
+# ** Note: $finish    : /home/john/fpu_project/submission/tb_v1/tb_rounder.sv(150)
+#    Time: 50018 ps  Iteration: 0  Instance: /tb_rounder
+# End time: 18:08:26 on Dec 20,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

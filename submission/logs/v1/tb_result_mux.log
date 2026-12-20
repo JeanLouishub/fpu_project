@@ -1,0 +1,27 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -quiet tb_result_mux -do "run -all; quit -f" 
+# Start time: 18:08:25 on Dec 20,2026
+# run -all
+# TEST 1 : NaN + nombre fini
+# Output: sign=0 exp=ff mant=000001 zero=0 inf=0 nan=1
+# TEST 2 : +Inf + +Inf
+# Output: sign=0 exp=ff mant=800000 zero=0 inf=1 nan=0
+# TEST 3 : +Inf + -Inf
+# Output: sign=0 exp=ff mant=000001 zero=0 inf=0 nan=1
+# TEST 4 : +Inf - -Inf
+# Output: sign=0 exp=ff mant=800000 zero=0 inf=1 nan=0
+# TEST 5 : +0 + nombre fini
+# Output: sign=0 exp=7f mant=c00000 zero=0 inf=0 nan=0
+# TEST 6 : +0 - nombre fini
+# Output: sign=1 exp=7f mant=c00000 zero=0 inf=0 nan=0
+# TEST 7 : nombre fini + zÃ©ro
+# Output: sign=0 exp=7f mant=c00000 zero=0 inf=0 nan=0
+# TEST 8 : deux nombres finis
+# Output: sign=0 exp=80 mant=c00000 zero=0 inf=0 nan=0
+# ** Note: $finish    : /home/john/fpu_project/submission/tb_v1/tb_result_mux.sv(202)
+#    Time: 90 ns  Iteration: 0  Instance: /tb_result_mux
+# End time: 18:08:25 on Dec 20,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0

@@ -1,0 +1,47 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -quiet tb_MyDE0_Nano -do "run -all; quit -f" 
+# Start time: 18:08:13 on Dec 20,2026
+# ** Warning: (vsim-2685) [TFMPC] - Too few port connections for 'dut'.  Expected 32, found 2.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_MyDE0_Nano/dut File: /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv Line: 19
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'LED'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'KEY'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'SW'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'DRAM_ADDR'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'DRAM_BA'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'DRAM_CAS_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'DRAM_CKE'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'DRAM_CLK'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'DRAM_CS_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'DRAM_DQ'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'DRAM_DQM'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'DRAM_RAS_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'DRAM_WE_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'EPCS_ASDO'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'EPCS_DATA0'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'EPCS_DCLK'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'EPCS_NCSO'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'G_SENSOR_CS_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'G_SENSOR_INT'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'I2C_SCLK'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'I2C_SDAT'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'ADC_CS_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'ADC_SADDR'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'ADC_SCLK'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'ADC_SDAT'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'GPIO_2'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'GPIO_2_IN'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'GPIO_0_PI_IN'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'GPIO_1'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(19): [TFMPC] - Missing connection for port 'GPIO_1_IN'.
+# run -all
+# 1 + 2 = 3.000000  [40400000]
+# ** Note: $stop    : /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv(71)
+#    Time: 35030 ns  Iteration: 0  Instance: /tb_MyDE0_Nano
+# Break in Module tb_MyDE0_Nano at /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv line 71
+# Stopped at /home/john/fpu_project/submission/tb_v1/tb_MyDE0_Nano.sv line 71
+#  quit -f
+# End time: 18:08:13 on Dec 20,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 31

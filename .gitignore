@@ -11,7 +11,8 @@
 !*.s
 !*.hex
 
-
+# Keep everything in the final submission
+!submission/**
 
 # Keep this file itself
 !.gitignore

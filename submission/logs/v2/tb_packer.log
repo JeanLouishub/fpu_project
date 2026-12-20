@@ -1,0 +1,33 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -quiet tb_packer -do "run -all; quit -f" 
+# Start time: 18:04:56 on Dec 20,2026
+# run -all
+# === Directed tests ===
+# ok   25.5                         -> 41cc0000
+# ok   -63.25                       -> c27d0000
+# ok   1.0                          -> 3f800000
+# ok   largest normal               -> 7f7fffff
+# ok   smallest normal              -> 00800000
+# ok   smallest denormal            -> 00000001
+# ok   -smallest denormal           -> 80000001
+# ok   largest denormal             -> 007fffff
+# ok   +0 from data                 -> 00000000
+# ok   +0 flag, garbage data        -> 00000000
+# ok   -0 flag, garbage data        -> 80000000
+# ok   +inf flag, garbage data      -> 7f800000
+# ok   -inf flag, garbage data      -> ff800000
+# ok   NaN flag, garbage data       -> 7fc00000
+# ok   NaN and inf flags            -> 7fc00000
+# ok   NaN and zero flags           -> 7fc00000
+# ok   inf and zero flags           -> ff800000
+# === Random round trip: pack(unpack(x)) == x ===
+# ==============================
+# PASS: 30017 tests
+# ==============================
+# ** Note: $finish    : /home/john/fpu_project/submission/tb_v2/tb_packer.sv(117)
+#    Time: 30017 ps  Iteration: 0  Instance: /tb_packer
+# End time: 18:04:56 on Dec 20,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0

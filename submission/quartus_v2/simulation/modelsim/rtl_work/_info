@@ -1,0 +1,923 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 d/home/john/fpu_project/submission/quartus_v2/simulation/modelsim
+vadder
+Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z2 !s110 1797787619
+!i10b 1
+!s100 ><3DJd?>>J6PobJBz;i042
+Ie6zlzKiH4?YiU:0VjNfNC3
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+Z4 !s105 MyARM_Pipelined_sv_unit
+S1
+R0
+Z5 w1797760100
+Z6 8/home/john/fpu_project/submission/rtl_v2/MyARM_Pipelined.sv
+Z7 F/home/john/fpu_project/submission/rtl_v2/MyARM_Pipelined.sv
+L0 340
+Z8 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z9 !s108 1797787619.000000
+Z10 !s107 /home/john/fpu_project/submission/rtl_v2/MyARM_Pipelined.sv|
+Z11 !s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/MyARM_Pipelined.sv|
+!i113 1
+Z12 o-sv -work work
+Z13 !s92 -sv -work work +incdir+/home/john/fpu_project/submission/rtl_v2
+Z14 tCvgOpt 0
+valu
+R1
+R2
+!i10b 1
+!s100 ^jSLMoclTcM=6i@[d10_Q1
+ITX0n7cM18Hefz7Q8>F9Th1
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 312
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+varm
+R1
+R2
+!i10b 1
+!s100 8]?K:4>Y:QdaG0b2QcSa<2
+I8=d@OV[8>MP@cj:YW7zV;0
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 1
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vcmp_align
+R1
+Z15 DXx4 work 7 fpu_pkg 0 22 TlJEKYR7Ul04T@4HChQUY0
+R2
+!i10b 1
+!s100 =[nXOR^=i^5AUY^5Kmk3S3
+I:94=8@0C[3E?2@9N]IGI21
+R3
+!s105 cmp_align_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/cmp_align.sv
+F/home/john/fpu_project/submission/rtl_v2/cmp_align.sv
+L0 2
+R8
+r1
+!s85 0
+31
+R9
+!s107 /home/john/fpu_project/submission/rtl_v2/cmp_align.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/cmp_align.sv|
+!i113 1
+R12
+R13
+R14
+vconditional
+R1
+R2
+!i10b 1
+!s100 bh0<nY5]3cfYcT__jaj[N1
+IzhIA33[OOY<Bm`OZo@V[a2
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 134
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vcontroller
+R1
+R2
+!i10b 1
+!s100 ;`O?3PS8TMc0KFOicn?;Z2
+IZMci`L_6T2dXCcfg=HlF31
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 39
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vdatapath
+R1
+R2
+!i10b 1
+!s100 PmgV^90JZUGe<AdeM@X620
+IfdTVZZJA?VNb4FIloReGR0
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 171
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vdiv_core
+R1
+R15
+R2
+!i10b 1
+!s100 MNah]3R?T=7Aa[4B=[ZIA3
+Ik[b@eUo4H<[580c2PgmO[0
+R3
+!s105 div_core_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/div_core.sv
+F/home/john/fpu_project/submission/rtl_v2/div_core.sv
+L0 6
+R8
+r1
+!s85 0
+31
+R9
+!s107 /home/john/fpu_project/submission/rtl_v2/div_core.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/div_core.sv|
+!i113 1
+R12
+R13
+R14
+vdiv_special
+R1
+R15
+Z16 !s110 1797787620
+!i10b 1
+!s100 KQb?]:68]^2[[Hd_Be4WL0
+IW`oJ9`SM^noKgQNanS:Je3
+R3
+!s105 div_special_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/div_special.sv
+F/home/john/fpu_project/submission/rtl_v2/div_special.sv
+L0 5
+R8
+r1
+!s85 0
+31
+Z17 !s108 1797787620.000000
+!s107 /home/john/fpu_project/submission/rtl_v2/div_special.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/div_special.sv|
+!i113 1
+R12
+R13
+R14
+vdmem
+R1
+R2
+!i10b 1
+!s100 8;jjAMaRidi^j<[SQA8z41
+IbaiHCN0:F2`Y6Oz=9RGzX2
+R3
+Z18 !s105 MyDE0_Nano_sv_unit
+S1
+R0
+R5
+Z19 8/home/john/fpu_project/submission/rtl_v2/MyDE0_Nano.sv
+Z20 F/home/john/fpu_project/submission/rtl_v2/MyDE0_Nano.sv
+L0 292
+R8
+r1
+!s85 0
+31
+R9
+Z21 !s107 /home/john/fpu_project/submission/rtl_v2/MyDE0_Nano.sv|
+Z22 !s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/MyDE0_Nano.sv|
+!i113 1
+R12
+R13
+R14
+veqcmp
+R1
+R2
+!i10b 1
+!s100 mo<G68_JRb`XgkaM0^>]A0
+I9kLY6;SzgkHLEC:MDGUOJ1
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 408
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vextend
+R1
+R2
+!i10b 1
+!s100 SiFkF?[BHGR02@U6z?0JE1
+Iof3dKkEPdSMKl_l0E=PN01
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 298
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vfifo
+R1
+R2
+!i10b 1
+!s100 mE_]C`H9;GehbnWM_mQmn2
+I91HPMZZWC6`XiX5:zo3Fh2
+R3
+!s105 fifo_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/fifo.sv
+F/home/john/fpu_project/submission/rtl_v2/fifo.sv
+L0 6
+R8
+r1
+!s85 0
+31
+R9
+!s107 /home/john/fpu_project/submission/rtl_v2/fifo.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/fifo.sv|
+!i113 1
+R12
+R13
+R14
+vflopenr
+R1
+R2
+!i10b 1
+!s100 O_Q12dL@Sf4;UF3_XjEEl0
+Im8hnPXGlCQzzWTz>3NIQl2
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 346
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vflopenrc
+R1
+R2
+!i10b 1
+!s100 d5h:WX_H0kBnCXgl7=QM]3
+I^lgE52UWjXcVAc7k=MC6Q3
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 368
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vflopr
+R1
+R2
+!i10b 1
+!s100 ILad_YSKEbM4Q7T2W8UB12
+I<[]dNAgHDFN]?73YAGRa<1
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 357
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vfloprc
+R1
+R2
+!i10b 1
+!s100 <KARzi6IlYV<PzJ8cRIbe0
+I@@emj^^Y6ZE@9YPSUfQZE1
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 381
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vfp_alu
+R1
+R15
+R2
+!i10b 1
+!s100 @kbNnKRVTi_G4=<aZIYJ;3
+I0HizNNh6fmLS5dJ[aYIT>1
+R3
+!s105 alu_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/alu.sv
+F/home/john/fpu_project/submission/rtl_v2/alu.sv
+L0 1
+R8
+r1
+!s85 0
+31
+R9
+!s107 /home/john/fpu_project/submission/rtl_v2/alu.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/alu.sv|
+!i113 1
+R12
+R13
+R14
+Xfpu_pkg
+R1
+R2
+!i10b 1
+!s100 KfgS3;Ab1Xb[KFmGD=]6l2
+ITlJEKYR7Ul04T@4HChQUY0
+VTlJEKYR7Ul04T@4HChQUY0
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/fpu_pkg.sv
+F/home/john/fpu_project/submission/rtl_v2/fpu_pkg.sv
+L0 1
+R8
+r1
+!s85 0
+31
+R9
+!s107 /home/john/fpu_project/submission/rtl_v2/fpu_pkg.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/fpu_pkg.sv|
+!i113 1
+R12
+R13
+R14
+vfpumem
+R1
+R2
+!i10b 1
+!s100 TKFTGX_k3bH]J3ITNOO9<2
+IPNWnATA:Z2W:E6ziCDe6L1
+R3
+R18
+S1
+R0
+R5
+R19
+R20
+L0 178
+R8
+r1
+!s85 0
+31
+R9
+R21
+R22
+!i113 1
+R12
+R13
+R14
+vhazard
+R1
+R2
+!i10b 1
+!s100 6f`T;AIQ=ADfB5i`;gzSn0
+Idzz1Q>;OKhPLT3IW@Q@:l3
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 242
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vimem
+R1
+R2
+!i10b 1
+!s100 7ni]an@^]GYn[6hcQne183
+I8<Tn]Xd2o^M;4O44ET2GR3
+R3
+R18
+S1
+R0
+R5
+R19
+R20
+L0 304
+R8
+r1
+!s85 0
+31
+R9
+R21
+R22
+!i113 1
+R12
+R13
+R14
+vmul_core
+R1
+R15
+R16
+!i10b 1
+!s100 a73I[_[hSJZBcX0i98QL>0
+IEeQ8Id@iinUcWmSFU3PPm1
+R3
+!s105 mul_core_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/mul_core.sv
+F/home/john/fpu_project/submission/rtl_v2/mul_core.sv
+L0 5
+R8
+r1
+!s85 0
+31
+R17
+!s107 /home/john/fpu_project/submission/rtl_v2/mul_core.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/mul_core.sv|
+!i113 1
+R12
+R13
+R14
+vmul_special
+R1
+R15
+R16
+!i10b 1
+!s100 4cc_``^RdHm:7@f^DT9J[1
+IWhmABleMemHXF>nEHKLCU0
+R3
+!s105 mul_special_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/mul_special.sv
+F/home/john/fpu_project/submission/rtl_v2/mul_special.sv
+L0 4
+R8
+r1
+!s85 0
+31
+R17
+!s107 /home/john/fpu_project/submission/rtl_v2/mul_special.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/mul_special.sv|
+!i113 1
+R12
+R13
+R14
+vmux2
+R1
+R2
+!i10b 1
+!s100 Z8bO;[[`Gm0`dFAge;`TY2
+IWT=K?jVX<9of;_fAC6mVJ2
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 394
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vmux3
+R1
+R2
+!i10b 1
+!s100 P22NARmdM0Fo5Z:HU[22@1
+IneQbm9?UF_J`X<^fC<_Da2
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 401
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vMyDE0_Nano
+R1
+R2
+!i10b 1
+!s100 7AGlB1n]b@?GJz;;hI@AG0
+I1on5flCMX9BT0SBFSh:YV0
+R3
+R18
+S1
+R0
+R5
+R19
+R20
+L0 6
+R8
+r1
+!s85 0
+31
+R9
+R21
+R22
+!i113 1
+R12
+R13
+R14
+n@my@d@e0_@nano
+vnormalize
+R1
+R15
+R16
+!i10b 1
+!s100 MYE9O]fbAo?A5Uod19R:n3
+I4N<Jh_4kU[nkeo`Gn[SGh3
+R3
+!s105 normalize_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/normalize.sv
+F/home/john/fpu_project/submission/rtl_v2/normalize.sv
+L0 13
+R8
+r1
+!s85 0
+31
+R17
+!s107 /home/john/fpu_project/submission/rtl_v2/normalize.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/normalize.sv|
+!i113 1
+R12
+R13
+R14
+vpacker
+R1
+R15
+R16
+!i10b 1
+!s100 VEl0VgY2_akG0>AE7VW:T2
+IG6GTl?dVliJ_ca=>VU]lS1
+R3
+!s105 packer_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/packer.sv
+F/home/john/fpu_project/submission/rtl_v2/packer.sv
+L0 1
+R8
+r1
+!s85 0
+31
+R17
+!s107 /home/john/fpu_project/submission/rtl_v2/packer.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/packer.sv|
+!i113 1
+R12
+R13
+R14
+vprocessing_unit
+R1
+R15
+R16
+!i10b 1
+!s100 09PdAB=KRo<S6<>9P[gIC2
+IS[=PDRPoNgQ@6J<4X;=lJ1
+R3
+!s105 processing_unit_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/processing_unit.sv
+F/home/john/fpu_project/submission/rtl_v2/processing_unit.sv
+L0 16
+R8
+r1
+!s85 0
+31
+R17
+!s107 /home/john/fpu_project/submission/rtl_v2/processing_unit.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/processing_unit.sv|
+!i113 1
+R12
+R13
+R14
+vregfile
+R1
+R2
+!i10b 1
+!s100 `810>AjfXPF7e[@]VT<E]2
+I?hn]WDf1d6k;jV6kM^LR20
+R3
+R4
+S1
+R0
+R5
+R6
+R7
+L0 276
+R8
+r1
+!s85 0
+31
+R9
+R10
+R11
+!i113 1
+R12
+R13
+R14
+vresult_mux
+R1
+R15
+R16
+!i10b 1
+!s100 cX;YX57VK41YbDeMQQWe80
+I]T8V<oKE2?RjP<o6@A_I_0
+R3
+!s105 result_mux_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/result_mux.sv
+F/home/john/fpu_project/submission/rtl_v2/result_mux.sv
+L0 2
+R8
+r1
+!s85 0
+31
+R17
+!s107 /home/john/fpu_project/submission/rtl_v2/result_mux.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/result_mux.sv|
+!i113 1
+R12
+R13
+R14
+vrounder
+R1
+R15
+R16
+!i10b 1
+!s100 DHh1Kf:`cD6a@LBI7GVZ>3
+IK?Qd=2J8IzPiFf;d]<<=G3
+R3
+!s105 rounder_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/rounder.sv
+F/home/john/fpu_project/submission/rtl_v2/rounder.sv
+L0 1
+R8
+r1
+!s85 0
+31
+R17
+!s107 /home/john/fpu_project/submission/rtl_v2/rounder.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/rounder.sv|
+!i113 1
+R12
+R13
+R14
+vspi_slave
+R1
+R2
+!i10b 1
+!s100 LD07[>W@GY2ZRJDYAG=mD2
+IaA@SoeYgkSjbjKN7TjLL72
+R3
+!s105 MySPI_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/MySPI.sv
+F/home/john/fpu_project/submission/rtl_v2/MySPI.sv
+L0 6
+R8
+r1
+!s85 0
+31
+R9
+!s107 /home/john/fpu_project/submission/rtl_v2/MySPI.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/MySPI.sv|
+!i113 1
+R12
+R13
+R14
+vtb_MyDE0_Nano
+R1
+R16
+!i10b 1
+!s100 7X[KH99>k6[gHE=BRZAik3
+Il78Ho?e>;Z`PB@7?3i:Kk3
+R3
+!s105 tb_MyDE0_Nano_sv_unit
+S1
+R0
+w1797765372
+8/home/john/fpu_project/submission/quartus_v2/../tb_v2/tb_MyDE0_Nano.sv
+F/home/john/fpu_project/submission/quartus_v2/../tb_v2/tb_MyDE0_Nano.sv
+L0 19
+R8
+r1
+!s85 0
+31
+R17
+!s107 /home/john/fpu_project/submission/quartus_v2/../tb_v2/tb_MyDE0_Nano.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/quartus_v2/../tb_v2|/home/john/fpu_project/submission/quartus_v2/../tb_v2/tb_MyDE0_Nano.sv|
+!i113 1
+R12
+!s92 -sv -work work +incdir+/home/john/fpu_project/submission/quartus_v2/../tb_v2
+R14
+ntb_@my@d@e0_@nano
+vunpacker
+R1
+R15
+R16
+!i10b 1
+!s100 3=?KlIG2ZPoRRaP^Hg5Rg2
+IBhLQ2_DcR[KkFH[USi86W3
+R3
+!s105 unpacker_sv_unit
+S1
+R0
+R5
+8/home/john/fpu_project/submission/rtl_v2/unpacker.sv
+F/home/john/fpu_project/submission/rtl_v2/unpacker.sv
+L0 1
+R8
+r1
+!s85 0
+31
+R17
+!s107 /home/john/fpu_project/submission/rtl_v2/unpacker.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+/home/john/fpu_project/submission/rtl_v2|/home/john/fpu_project/submission/rtl_v2/unpacker.sv|
+!i113 1
+R12
+R13
+R14

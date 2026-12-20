@@ -1,0 +1,35 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -quiet tb_pu_pipe -do "run -all; quit -f" 
+# Start time: 18:04:56 on Dec 20,2026
+# ** Warning: (vsim-2685) [TFMPC] - Too few port connections for 'dut'.  Expected 10, found 9.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_pu_pipe/dut File: /home/john/fpu_project/submission/tb_v2/tb_pu_pipe.sv Line: 40
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_pu_pipe.sv(40): [TFMPC] - Missing connection for port 'ready'.
+# run -all
+# --- 1. back-to-back: 1 add/sub/mul per cycle ---
+# ok   2000 results in 2000 consecutive cycles -> 1 result / cycle
+# ok   2000 results checked
+# --- 2. random gaps, add/sub/mul/div (start = 1 about 70 % of the cycles) ---
+# ok   3548 results checked
+# --- 3. op mixing: add, mul, sub alternating every cycle ---
+# ok   60 results checked
+# --- 4. directed divisions (rounding, specials, subnormals, over/underflow) ---
+# ok   28 results checked
+# --- 5. random divisions ---
+# ok   5000 results checked
+# --- 6. div entering a full pipeline, restart in the done cycle ---
+# ok   1200 results checked
+# --- 7. reset while operations are in flight ---
+# ok   68 results checked
+# --- 8. reset during a division ---
+# ok   20 results checked
+# --- summary ---
+# 11946 operations sent (6310 divisions), 11924 results checked
+# latency 3 cycles (add/sub/mul), 30 cycles (div)
+# TOUT EST OK
+# ** Note: $finish    : /home/john/fpu_project/submission/tb_v2/tb_pu_pipe.sv(369)
+#    Time: 4056600 ns  Iteration: 1  Instance: /tb_pu_pipe
+# End time: 18:05:00 on Dec 20,2026, Elapsed time: 0:00:04
+# Errors: 0, Warnings: 2

@@ -1,0 +1,33 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -quiet tb_normalize -do "run -all; quit -f" 
+# Start time: 18:08:19 on Dec 20,2026
+# run -all
+# === Directed tests ===
+# ok   1.0, already normalized        -> exp=127 mant=800000 rnd=0 stk=0 inf=0 zero=0
+# ok   carry: 2.0 -> exp+1            -> exp=128 mant=800000 rnd=0 stk=0 inf=0 zero=0
+# ok   carry, negative: -3.0          -> exp=128 mant=c00000 rnd=0 stk=0 inf=0 zero=0
+# ok   cancellation: shift left 26    -> exp=101 mant=800000 rnd=0 stk=0 inf=0 zero=0
+# ok   round bit only (tie)           -> exp=127 mant=800000 rnd=1 stk=0 inf=0 zero=0
+# ok   round and sticky bits          -> exp=127 mant=800000 rnd=1 stk=1 inf=0 zero=0
+# ok   sticky bit only                -> exp=127 mant=800000 rnd=0 stk=1 inf=0 zero=0
+# ok   carry moves bit 23 to rnd      -> exp=129 mant=800000 rnd=1 stk=0 inf=0 zero=0
+# ok   exact zero (x - x)             -> exp= 80 mant=000000 rnd=0 stk=0 inf=0 zero=1
+# ok   exp 0 -> subnormal             -> exp=  1 mant=400000 rnd=0 stk=0 inf=0 zero=0
+# ok   cancellation stops at exp 1    -> exp=  1 mant=200000 rnd=0 stk=0 inf=0 zero=0
+# ok   mul underflow: shift right 1   -> exp=  1 mant=200000 rnd=0 stk=0 inf=0 zero=0
+# ok   mul underflow: sticky          -> exp=  1 mant=000001 rnd=0 stk=1 inf=0 zero=0
+# ok   mul underflow: all to sticky   -> exp=  1 mant=000000 rnd=0 stk=1 inf=0 zero=0
+# ok   overflow -> inf                -> exp=255 mant=000000 rnd=0 stk=0 inf=1 zero=0
+# ok   mul overflow -> -inf           -> exp=255 mant=000000 rnd=0 stk=0 inf=1 zero=0
+# ok   largest exponent, no inf       -> exp=254 mant=800000 rnd=0 stk=0 inf=0 zero=0
+# === Random tests against reference model ===
+# ==============================
+# PASS: 50017 tests
+# ==============================
+# ** Note: $finish    : /home/john/fpu_project/submission/tb_v1/tb_normalize.sv(159)
+#    Time: 50017 ps  Iteration: 0  Instance: /tb_normalize
+# End time: 18:08:19 on Dec 20,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0

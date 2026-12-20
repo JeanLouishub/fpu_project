@@ -1,0 +1,113 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -quiet tb_MyDE0_Nano -do "run -all; quit -f" 
+# Start time: 18:04:48 on Dec 20,2026
+# ** Warning: (vsim-2685) [TFMPC] - Too few port connections for 'dut'.  Expected 32, found 5.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_MyDE0_Nano/dut File: /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv Line: 32
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'KEY'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'SW'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'DRAM_ADDR'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'DRAM_BA'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'DRAM_CAS_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'DRAM_CKE'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'DRAM_CLK'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'DRAM_CS_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'DRAM_DQ'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'DRAM_DQM'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'DRAM_RAS_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'DRAM_WE_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'EPCS_ASDO'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'EPCS_DATA0'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'EPCS_DCLK'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'EPCS_NCSO'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'G_SENSOR_CS_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'G_SENSOR_INT'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'I2C_SCLK'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'I2C_SDAT'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'ADC_CS_N'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'ADC_SADDR'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'ADC_SCLK'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'ADC_SDAT'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'GPIO_2_IN'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'GPIO_0_PI_IN'.
+# ** Warning: (vsim-3722) /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(32): [TFMPC] - Missing connection for port 'GPIO_1_IN'.
+# run -all
+# --- 1. directed tests (single-op, N = 1) ---
+# OK   1.5 + 2.25 = 3.75          N=1  IRQ after  40 cycles | first push -> last result:  16 cycles
+# OK   1.5 - 2.25 = -0.75         N=1  IRQ after  40 cycles | first push -> last result:  16 cycles
+# OK   1.5 * 2.25 = 3.375         N=1  IRQ after  40 cycles | first push -> last result:  16 cycles
+# OK   -3 * 0.5 = -1.5            N=1  IRQ after  40 cycles | first push -> last result:  16 cycles
+# OK   0.1 + 0.2                  N=1  IRQ after  40 cycles | first push -> last result:  16 cycles
+# OK   100 - 100 = 0              N=1  IRQ after  40 cycles | first push -> last result:  16 cycles
+# OK   3 / 1.5 = 2                N=1  IRQ after  70 cycles | first push -> last result:  46 cycles
+# OK   1.33 / 2 = 0.665           N=1  IRQ after  70 cycles | first push -> last result:  46 cycles
+# OK   inf * 0 = NaN              N=1  IRQ after  40 cycles | first push -> last result:  16 cycles
+# --- 2. directed mixed-op batch (N = 5, div in the middle) ---
+# OK   mixed directed             N=5  IRQ after 124 cycles | first push -> last result:  99 cycles
+# --- 3. random single-op batches (per op: 1 x N = 1, 10 x N = 7) ---
+# OK   random op0                 N=1  IRQ after  40 cycles | first push -> last result:  16 cycles
+# OK   random op0                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op0                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op0                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op0                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op0                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op0                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op0                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op0                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op0                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op0                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+#   => op0: 17.0 cycles per extra operation
+# OK   random op1                 N=1  IRQ after  40 cycles | first push -> last result:  16 cycles
+# OK   random op1                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op1                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op1                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op1                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op1                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op1                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op1                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op1                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op1                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op1                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+#   => op1: 17.0 cycles per extra operation
+# OK   random op2                 N=1  IRQ after  40 cycles | first push -> last result:  16 cycles
+# OK   random op2                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op2                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op2                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op2                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op2                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op2                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op2                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op2                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op2                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+# OK   random op2                 N=7  IRQ after 142 cycles | first push -> last result: 118 cycles
+#   => op2: 17.0 cycles per extra operation
+# OK   random op3                 N=1  IRQ after  70 cycles | first push -> last result:  46 cycles
+# OK   random op3                 N=7  IRQ after 292 cycles | first push -> last result: 268 cycles
+# OK   random op3                 N=7  IRQ after 292 cycles | first push -> last result: 268 cycles
+# OK   random op3                 N=7  IRQ after 292 cycles | first push -> last result: 268 cycles
+# OK   random op3                 N=7  IRQ after 292 cycles | first push -> last result: 268 cycles
+# OK   random op3                 N=7  IRQ after 292 cycles | first push -> last result: 268 cycles
+# OK   random op3                 N=7  IRQ after 292 cycles | first push -> last result: 268 cycles
+# OK   random op3                 N=7  IRQ after 292 cycles | first push -> last result: 268 cycles
+# OK   random op3                 N=7  IRQ after 292 cycles | first push -> last result: 268 cycles
+# OK   random op3                 N=7  IRQ after 292 cycles | first push -> last result: 268 cycles
+# OK   random op3                 N=7  IRQ after 292 cycles | first push -> last result: 268 cycles
+#   => op3: 37.0 cycles per extra operation
+# --- 4. random mixed-op batches (N = 5) ---
+# OK   random mixed               N=5  IRQ after 142 cycles | first push -> last result: 117 cycles
+# OK   random mixed               N=5  IRQ after 148 cycles | first push -> last result: 123 cycles
+# OK   random mixed               N=5  IRQ after 124 cycles | first push -> last result:  99 cycles
+# OK   random mixed               N=5  IRQ after 124 cycles | first push -> last result:  99 cycles
+# OK   random mixed               N=5  IRQ after 172 cycles | first push -> last result: 147 cycles
+# OK   random mixed               N=5  IRQ after 154 cycles | first push -> last result: 129 cycles
+# --------------------------------------------------
+# 328 results passed, 0 failed
+# ** Note: $stop    : /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv(270)
+#    Time: 10139150 ns  Iteration: 0  Instance: /tb_MyDE0_Nano
+# Break in Module tb_MyDE0_Nano at /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv line 270
+# Stopped at /home/john/fpu_project/submission/tb_v2/tb_MyDE0_Nano.sv line 270
+#  quit -f
+# End time: 18:04:53 on Dec 20,2026, Elapsed time: 0:00:05
+# Errors: 0, Warnings: 28

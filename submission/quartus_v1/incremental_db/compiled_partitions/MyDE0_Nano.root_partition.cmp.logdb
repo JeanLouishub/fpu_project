@@ -1,0 +1,6 @@
+v1
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,fpumem:fpu_mem|processing_unit:u_pu|mul_core:u_mul|lpm_mult:Mult0|mult_bdt:auto_generated|mac_out2,
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,fpumem:fpu_mem|processing_unit:u_pu|mul_core:u_mul|lpm_mult:Mult0|mult_bdt:auto_generated|mac_out8,
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,fpumem:fpu_mem|processing_unit:u_pu|mul_core:u_mul|lpm_mult:Mult0|mult_bdt:auto_generated|mac_out4,
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,fpumem:fpu_mem|processing_unit:u_pu|mul_core:u_mul|lpm_mult:Mult0|mult_bdt:auto_generated|mac_out6,
+PORT_SWAPPING,PORT_SWAP_TYPE_DSPMULT,fpumem:fpu_mem|processing_unit:u_pu|mul_core:u_mul|lpm_mult:Mult0|mult_bdt:auto_generated|mac_mult5,

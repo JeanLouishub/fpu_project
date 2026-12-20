@@ -1,0 +1,24 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -quiet tb_alu -do "run -all; quit -f" 
+# Start time: 18:04:53 on Dec 20,2026
+# run -all
+# === Directed tests ===
+# ok   (+5) + (+3) = 8        -> sign=0 exp=129 mant=8000000
+# ok   (+5) - (+3) = 2        -> sign=0 exp=129 mant=2000000
+# ok   (+3) - (+5) = -2       -> sign=1 exp=129 mant=2000000
+# ok   (-5) + (+3) = -2       -> sign=1 exp=129 mant=2000000
+# ok   (-5) - (+3) = -8       -> sign=1 exp=129 mant=8000000
+# ok   (-5) - (-3) = -2       -> sign=1 exp=129 mant=2000000
+# ok   (-5) + (+5) = 0        -> sign=0 exp=129 mant=0000000
+# ok   largest sum, no overflow -> sign=0 exp=129 mant=ffffffe
+# === Random tests against reference model ===
+# ==============================
+# PASS: 50008 tests
+# ==============================
+# ** Note: $finish    : /home/john/fpu_project/submission/tb_v2/tb_alu.sv(102)
+#    Time: 50008 ps  Iteration: 0  Instance: /tb_alu
+# End time: 18:04:54 on Dec 20,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
